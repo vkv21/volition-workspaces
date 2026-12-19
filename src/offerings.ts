@@ -48,6 +48,8 @@ export interface SpaceType {
   /** Shown above the options. */
   intro: string;
   terms: Term[];
+  /** Optional team-size filter. `max` is the headcount the chip stands for. */
+  sizes?: { label: string; max: number }[];
   options: Option[];
 }
 
@@ -113,6 +115,12 @@ export const spaceTypes: SpaceType[] = [
     terms: [
       { months: 3, label: "3 months" },
       { months: 11, label: "11 months" },
+    ],
+    sizes: [
+      { label: "Up to 3", max: 3 },
+      { label: "4–6", max: 6 },
+      { label: "7–8", max: 8 },
+      { label: "9–10", max: 10 },
     ],
     options: [
       {
