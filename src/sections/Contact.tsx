@@ -4,7 +4,12 @@ import { Button } from "../components/ui/Button";
 import { FormField } from "../components/ui/FormField";
 import { Section, SectionHeader } from "../components/ui/Section";
 
-export function Contact() {
+interface ContactProps {
+  need: string;
+  onNeedChange: (v: string) => void;
+}
+
+export function Contact({ need, onNeedChange }: ContactProps) {
   const [sent, setSent] = useState(false);
 
   // No backend is specified yet; wire this to your endpoint when one exists.
@@ -12,6 +17,7 @@ export function Contact() {
     e.preventDefault();
     setSent(true);
     e.currentTarget.reset();
+    onNeedChange("");
   };
 
   return (
@@ -46,7 +52,14 @@ export function Contact() {
             autoComplete="email"
             required
           />
-          <FormField id="vw-need" label="What do you need?" name="need" type="text" />
+          <FormField
+            id="vw-need"
+            label="What do you need?"
+            name="need"
+            type="text"
+            value={need}
+            onChange={(e) => onNeedChange(e.target.value)}
+          />
           <Button type="submit" size="lg" className="h-[52px]">
             Book a tour
           </Button>

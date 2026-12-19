@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { nav } from "../content";
 import { Button } from "../components/ui/Button";
 import { Icon } from "../components/ui/Icon";
@@ -13,22 +14,17 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 bg-midnight">
       <div className="container-page flex items-center justify-between py-4 sm:py-5">
-        <a
-          href="#top"
-          aria-label="Volition Workspaces, home"
-          className="focus-ring"
-          onClick={close}
-        >
+        <Link to="/" aria-label="Volition Workspaces, home" className="focus-ring" onClick={close}>
           <Logo />
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
           {nav.map((l) => (
-            <a key={l.href} href={l.href} className={navLink}>
+            <Link key={l.href} to={l.href} className={navLink}>
               {l.label}
-            </a>
+            </Link>
           ))}
-          <Button href="#contact">Book a tour</Button>
+          <Button href="/#contact">Book a tour</Button>
         </nav>
 
         <button
@@ -50,11 +46,11 @@ export function Header() {
           className="container-page flex flex-col pb-5 md:hidden"
         >
           {nav.map((l) => (
-            <a key={l.href} href={l.href} className={navLink} onClick={close}>
+            <Link key={l.href} to={l.href} className={navLink} onClick={close}>
               {l.label}
-            </a>
+            </Link>
           ))}
-          <Button href="#contact" className="mt-2" onClick={close}>
+          <Button href="/#contact" className="mt-2" onClick={close}>
             Book a tour
           </Button>
         </nav>

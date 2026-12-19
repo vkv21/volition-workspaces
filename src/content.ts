@@ -17,8 +17,10 @@ export const site = {
 } as const;
 
 export const nav = [
-  { label: "Amenities", href: "#amenities" },
-  { label: "Offices and desks", href: "#spaces" },
+  { label: "Amenities", href: "/#amenities" },
+  { label: "Offices and desks", href: "/#spaces" },
+  { label: "Events", href: "/events" },
+  { label: "Members", href: "/members" },
 ] as const;
 
 export interface Amenity {

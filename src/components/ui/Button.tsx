@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 const base =
@@ -35,6 +36,19 @@ export function Button(props: AnchorProps | NativeProps) {
   const { variant = "primary", size = "md", className = "", children, ...rest } = props;
   const cls = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
   if ("href" in rest && rest.href !== undefined) {
+    // Same-site paths ("/events", "/#contact") navigate without a page reload.
+    if (rest.href.startsWith("/")) {
+      const { href, ...anchor } = rest;
+      return (
+        <Link
+          to={href}
+          className={cls}
+          {...(anchor as Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">)}
+        >
+          {children}
+        </Link>
+      );
+    }
     return (
       <a className={cls} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
         {children}
